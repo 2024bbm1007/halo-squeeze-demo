@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Halo Lamp: Be first in line</title>
+<meta name="description" content="Halo is a modular desk lamp that clicks together in seconds. Join the launch list for early-bird pricing.">
+<meta property="og:title" content="Halo Lamp: Be first in line">
+<meta property="og:description" content="Join the launch list for early-bird pricing.">
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #171a21;
+    --text: #f3f4f6;
+    --muted: #a1a7b3;
+    --accent: #f5b942;
+    --accent-ink: #1b1405;
+    --error: #ff7a7a;
+    --ok: #6fdc9a;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 24px 20px;
+  }
+  header .brand {
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  main { flex: 1; display: flex; align-items: center; }
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+  @media (min-width: 860px) {
+    .hero { grid-template-columns: 1.05fr 1fr; gap: 56px; }
+  }
+  .product {
+    background: radial-gradient(circle at 50% 40%, #2a2416 0%, var(--panel) 60%);
+    border-radius: var(--radius);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .product img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* Phones: keep the email box above the fold */
+  @media (max-width: 859px) {
+    .wrap { padding: 16px 18px; }
+    .hero { gap: 18px; }
+    .product { aspect-ratio: 16 / 9; max-height: 28vh; width: 100%; }
+    .sub { font-size: 16px; margin-bottom: 16px; }
+    .perks { margin-top: 14px; }
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    background: rgba(245, 185, 66, 0.12);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.1;
+    margin: 0 0 14px;
+    letter-spacing: -0.01em;
+  }
+  .sub { color: var(--muted); font-size: 18px; margin: 0 0 24px; max-width: 34em; }
+  form { display: flex; flex-direction: column; gap: 10px; max-width: 460px; }
+  @media (min-width: 520px) {
+    .row { display: flex; gap: 10px; }
+    .row input[type=email] { flex: 1; }
+  }
+  label.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  input[type=email] {
+    width: 100%;
+    font-size: 17px;
+    padding: 15px 16px;
+    border-radius: 10px;
+    border: 1px solid #2c313c;
+    background: #0b0d11;
+    color: var(--text);
+    outline: none;
+  }
+  input[type=email]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(245,185,66,0.25); }
+  input[aria-invalid=true] { border-color: var(--error); }
+  button {
+    font-size: 17px;
+    font-weight: 700;
+    padding: 15px 22px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    cursor: pointer;
+    white-space: nowrap;
+    width: 100%;
+    margin-top: 10px;
+  }
+  @media (min-width: 520px) { button { width: auto; margin-top: 0; } }
+  button:hover { filter: brightness(1.06); }
+  button:disabled { opacity: 0.6; cursor: wait; }
+  .msg { min-height: 1.5em; font-size: 15px; margin: 0; }
+  .msg.error { color: var(--error); }
+  .msg.ok { color: var(--ok); }
+  .fine { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  .perks { list-style: none; padding: 0; margin: 22px 0 0; color: var(--muted); font-size: 15px; }
+  .perks li { margin: 6px 0; padding-left: 26px; position: relative; }
+  .perks li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  /* Honeypot: hidden from people, visible to naive bots */
+  .hp { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  .thanks { display: none; }
+  .thanks h2 { margin: 0 0 8px; font-size: 26px; }
+  .thanks p { color: var(--muted); margin: 0; }
+  footer { color: var(--muted); font-size: 13px; }
+  .demo-banner {
+    background: #23201a; color: #e9d6a6; font-size: 13px; text-align: center; padding: 8px 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-banner" id="demoBanner">Demo page with a made-up product. Signups are not stored.</div>
+
+<header><div class="wrap"><span class="brand">Halo</span></div></header>
+
+<main>
+  <div class="wrap hero">
+    <div class="product">
+      <!-- Swap product.jpg for the client's own photo (compressed JPG/WebP, under 200 KB) -->
+      <img src="product.jpg" width="1200" height="675"
+           alt="Halo lamp: a minimal table lamp with a wooden base, glowing softly"
+           fetchpriority="high" decoding="async">
+    </div>
+
+    <section>
+      <div class="formarea" id="formArea">
+        <span class="eyebrow">Launching spring 2027</span>
+        <h1>The lamp that clicks together in 10 seconds.</h1>
+        <p class="sub">Halo is a modular, glare-free lamp with no tools and no screws. Join the launch list and get early-bird pricing before anyone else.</p>
+
+        <form id="signup" novalidate>
+          <div class="row">
+            <label class="sr" for="email">Email address</label>
+            <input id="email" name="email" type="email" inputmode="email" autocomplete="email"
+                   placeholder="you@example.com" required aria-describedby="msg">
+            <button type="submit" id="submitBtn">Get early access</button>
+          </div>
+          <!-- Honeypot field: real visitors never see or fill this -->
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="msg" id="msg" role="status" aria-live="polite"></p>
+          <p class="fine">One email at launch, plus the early-bird code. No spam. Unsubscribe anytime.</p>
+        </form>
+
+        <ul class="perks">
+          <li>Early-bird price, only for the list</li>
+          <li>First batch ships to the list first</li>
+        </ul>
+      </div>
+
+      <div class="thanks" id="thanks" tabindex="-1">
+        <h2>Almost done: check your inbox.</h2>
+        <p>We sent a confirmation link. Click it to lock in your early-bird spot.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap">© 2026 Halo (demo). Your email is only used for launch updates. Photo: Bhautik Patel on Unsplash.</div></footer>
+
+<script>
+  // ---- Settings -------------------------------------------------------------
+  // Leave FORM_ACTION empty for demo mode (nothing is sent anywhere).
+  // To go live, paste the form's POST URL from your email provider
+  // (e.g. MailerLite: Forms > Embedded form > HTML code > the form's "action"),
+  // and set EMAIL_FIELD to the field name that provider expects.
+  const FORM_ACTION = "";
+  const EMAIL_FIELD = "fields[email]";   // MailerLite's name for the email field
+  const MIN_SECONDS_ON_PAGE = 3;         // faster than this = almost certainly a bot
+  // ---------------------------------------------------------------------------
+
+  const form = document.getElementById("signup");
+  const email = document.getElementById("email");
+  const msg = document.getElementById("msg");
+  const btn = document.getElementById("submitBtn");
+  const honeypot = document.getElementById("website");
+  const loadedAt = Date.now();
+
+  if (FORM_ACTION) document.getElementById("demoBanner").remove();
+
+  function showError(text) {
+    msg.className = "msg error";
+    msg.textContent = text;
+    email.setAttribute("aria-invalid", "true");
+    email.focus();
+  }
+
+  function showThanks() {
+    document.getElementById("formArea").style.display = "none";
+    const t = document.getElementById("thanks");
+    t.style.display = "block";
+    t.focus();
+  }
+
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const value = email.value.trim();
+
+    // Bot checks: honeypot filled, or submitted impossibly fast.
+    // Pretend it worked so bots don't learn anything; just don't send it.
+    const tooFast = (Date.now() - loadedAt) / 1000 < MIN_SECONDS_ON_PAGE;
+    if (honeypot.value || tooFast) { showThanks(); return; }
+
+    if (!value) return showError("Please enter your email address.");
+    if (!EMAIL_RE.test(value)) return showError("That email doesn't look right. Check for typos.");
+
+    email.removeAttribute("aria-invalid");
+    msg.className = "msg";
+    msg.textContent = "";
+    btn.disabled = true;
+    btn.textContent = "Joining…";
+
+    try {
+      if (FORM_ACTION) {
+        const data = new FormData();
+        data.append(EMAIL_FIELD, value);
+        const res = await fetch(FORM_ACTION, { method: "POST", body: data });
+        if (!res.ok) throw new Error("Request failed: " + res.status);
+      } else {
+        await new Promise(r => setTimeout(r, 600)); // demo mode
+      }
+      showThanks();
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = "Get early access";
+      showError("Something went wrong. Please try again in a moment.");
+    }
+  });
+</script>
+</body>
+</html>
